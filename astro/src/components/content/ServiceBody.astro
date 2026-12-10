@@ -1,0 +1,47 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHead from "./SectionHead.astro";
+import CardGrid from "./CardGrid.astro";
+import LeadList from "./LeadList.astro";
+import StepList from "./StepList.astro";
+import CompareTable from "./CompareTable.astro";
+import type { ServiceContent, ServiceBlock } from "../../lib/service-content";
+
+// Renders the H2 sections of a long-form service page. A section's opening paragraph sits under its heading;
+// consecutive paragraphs are grouped into one prose block.
+interface Props { sections: ServiceContent["sections"] }
+const { sections } = Astro.props;
+
+type Group = { type: "prose"; paras: string[] } | ServiceBlock;
+const grouped = sections.map((section) => {
+  const [first, ...rest] = section.blocks;
+  const intro = first?.type === "p" ? first.html : undefined;
+  const blocks = intro ? rest : section.blocks;
+  const groups: Group[] = [];
+  for (const block of blocks) {
+    const last = groups.at(-1);
+    if (block.type === "p") last?.type === "prose" ? last.paras.push(block.html) : groups.push({ type: "prose", paras: [block.html] });
+    else groups.push(block);
+  }
+  return { ...section, intro, groups };
+});
+---
+{grouped.map((section) => (
+  <section class="content-section" id={section.id}>
+    <SectionHead title={section.title} intro={section.intro} />
+    {section.groups.length > 0 && (
+      <div class="service-blocks">
+        {section.groups.map((g) => {
+          if (g.type === "prose") return <div class="content-prose">{g.paras.map((p) => <p set:html={p} />)}</div>;
+          if (g.type === "more") return <p class="content-more"><Icon name="lucide:arrow-right" class="h-4 w-4 flex-none" /><span set:html={g.html} /></p>;
+          if (g.type === "list") return <ul class="content-bullets">{g.items.map((item) => <li set:html={item} />)}</ul>;
+          if (g.type === "ol") return <ol class="content-bullets content-bullets--ordered">{g.items.map((item) => <li set:html={item} />)}</ol>;
+          if (g.type === "leads") return <LeadList items={g.items} columns={g.columns} />;
+          if (g.type === "steps") return <StepList items={g.items} />;
+          if (g.type === "cards") return <CardGrid columns={g.columns} items={g.items.map((card) => ({ title: card.title, body: card.body.join("<br /><br />") }))} />;
+          return <CompareTable caption={section.title} columns={g.columns} rows={g.rows} />;
+        })}
+      </div>
+    )}
+  </section>
+))}

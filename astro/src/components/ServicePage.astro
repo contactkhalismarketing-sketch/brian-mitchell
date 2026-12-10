@@ -1,0 +1,137 @@
+---
+// Shell for the long-form service pages (Dec 2026 content upload): hero, intro, H2 sections, FAQs,
+// "Reviewed by" box, related services and closing band, plus Service / FAQPage / BreadcrumbList schema.
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Layout from "../layouts/Layout.astro";
+import PracticeHeader from "./PracticeHeader.astro";
+import PracticeFooter from "./PracticeFooter.astro";
+import PageHero from "./PageHero.astro";
+import ContactBand from "./ContactBand.astro";
+import SectionHead from "./content/SectionHead.astro";
+import FaqList from "./content/FaqList.astro";
+import ServiceBody from "./content/ServiceBody.astro";
+import authorAvatar from "../assets/practice/brian-author-avatar.jpg";
+import { formatPostDate } from "../lib/posts";
+import type { ServiceContent } from "../lib/service-content";
+
+interface Related { href: string; title: string; text: string }
+interface Props {
+  page: ServiceContent;
+  path: string;
+  eyebrow: string;
+  serviceName: string;
+  hero: { image: ImageMetadata; mobile?: ImageMetadata; position?: string; alt: string };
+  nextStep: { title: string; text: string };
+  related: Related[];
+  updated: string;
+  reviewer?: string;
+  extraSchema?: Record<string, unknown>[];
+}
+const { page, path, eyebrow, serviceName, hero, nextStep, related, updated, reviewer = "Dr. Brian Mitchell, DDS", extraSchema = [] } = Astro.props;
+
+const site = "https://brianmitchelldds.com";
+const url = `${site}${path}`;
+const plain = (html: string) => html.replace(/<[^>]+>/g, "");
+const schema: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: serviceName,
+    serviceType: serviceName,
+    url,
+    description: page.meta.description,
+    provider: { "@type": "Dentist", name: "Dr. Brian Mitchell & Associates", url: `${site}/`, telephone: "+1-520-881-6767", address: { "@type": "PostalAddress", streetAddress: "6383 E Grant Rd, Suite 155", addressLocality: "Tucson", addressRegion: "AZ", postalCode: "85715", addressCountry: "US" } },
+    areaServed: { "@type": "City", name: "Tucson, AZ" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${site}/services/` },
+      { "@type": "ListItem", position: 3, name: serviceName, item: url },
+    ],
+  },
+  ...extraSchema,
+];
+---
+
+<Layout title={page.meta.title} description={page.meta.description}>
+  <Fragment slot="head">{schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}</Fragment>
+  <div class="page-shell min-h-screen">
+    <PracticeHeader active="services" />
+    <main>
+      <PageHero eyebrow={eyebrow} title={page.hero.title} subtitle={page.hero.subtitle} image={hero.image} imageAlt={hero.alt} imagePosition={hero.position} imageMobile={hero.mobile}>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="action-button primary" href={page.cta.href}><Icon name="lucide:calendar-days" class="h-4 w-4" />{page.cta.label}</a>
+          <a class="action-button outline" href="tel:5208816767"><Icon name="lucide:phone" class="h-4 w-4" />Call (520) 881-6767</a>
+        </div>
+      </PageHero>
+      <section class="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div class="service-intro-stage">
+          <div>
+            {page.intro.map((p, i) => <p class={`max-w-2xl text-base leading-8 text-[#4a5a58] sm:text-[1.075rem] sm:leading-9 ${i ? "mt-5" : ""}`} set:html={p} />)}
+            {page.trust && (
+              <ul class="content-trust">
+                {page.trust.map((item) => <li><Icon name="lucide:check" class="h-4 w-4" />{item}</li>)}
+              </ul>
+            )}
+          </div>
+          <div class="service-next-step">
+            <p class="eyebrow text-[#d5e4e2]">Your next step</p>
+            <p class="display-face mt-3 text-3xl leading-none text-white">{nextStep.title}</p>
+            <p class="mt-4 text-sm leading-7 text-[#d5e4e2]">{nextStep.text}</p>
+            <a href={page.cta.href} class="action-button light mt-6 w-full">{page.cta.label} <Icon name="lucide:arrow-right" class="h-4 w-4" /></a>
+          </div>
+        </div>
+
+        <ServiceBody sections={page.sections} />
+
+        <section class="content-section faq-section" id="faqs">
+          <SectionHead title={page.faqHeading} />
+          <FaqList items={page.faqs} />
+        </section>
+
+        <div class="service-reviewed">
+          <Image src={authorAvatar} alt="Dr. Brian Mitchell, DDS" width={112} height={112} class="service-reviewed__photo" loading="lazy" />
+          <p>Reviewed by <a href="/about/">{reviewer}</a><br /><span>Last updated <time datetime={updated}>{formatPostDate(updated)}</time></span></p>
+        </div>
+      </section>
+
+      <slot />
+
+      <section class="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
+        <div class="related-services">
+          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow">Continue your care</p>
+              <h2 class="display-face mt-3 text-3xl leading-none text-[#283e3c] sm:text-4xl">You may also be interested in.</h2>
+            </div>
+            <a href="/services/" class="text-sm font-extrabold uppercase tracking-[.12em] text-[#354a4d] no-underline">View all services <Icon name="lucide:arrow-right" class="ml-1 inline h-4 w-4" /></a>
+          </div>
+          <div class="related-services__grid mt-8">
+            {related.map((item, i) => (
+              <a href={item.href} class="related-service-link">
+                <span class="related-service-link__number">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span class="display-face block text-2xl leading-none text-[#283e3c]">{item.title}</span>
+                  <span class="mt-2 block text-sm leading-6 text-[#4a5a58]">{item.text}</span>
+                </span>
+                <Icon name="lucide:arrow-right" class="related-service-link__arrow h-5 w-5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <ContactBand title={page.closing.title} text={page.closing.text} />
+    </main>
+    <PracticeFooter />
+  </div>
+</Layout>

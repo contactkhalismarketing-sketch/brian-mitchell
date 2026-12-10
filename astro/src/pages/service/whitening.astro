@@ -1,84 +1,26 @@
 ---
-import { Icon } from "astro-icon/components";
-import Layout from "../../layouts/Layout.astro";
-import PracticeHeader from "../../components/PracticeHeader.astro";
-import PracticeFooter from "../../components/PracticeFooter.astro";
-import PageHero from "../../components/PageHero.astro";
-import ContactBand from "../../components/ContactBand.astro";
+import ServicePage from "../../components/ServicePage.astro";
 import { serviceHeroes } from "../../lib/data";
+import { page } from "../../content-pages/whitening";
+
+const offers = [
+  { "@type": "Offer", name: "Boca Bella take-home whitening", price: "120", priceCurrency: "USD" },
+  { "@type": "Offer", name: "Custom take-home whitening trays", price: "400", priceCurrency: "USD" },
+];
 ---
 
-<Layout title="Whitening | Dr. Brian Mitchell & Associates">
-  <div class="page-shell min-h-screen">
-    <PracticeHeader active="services" />
-    <main>
-      <PageHero
-        eyebrow="Whitening"
-        title="A brighter smile, planned around your goals."
-        body="A brighter smile planned around your goals and your existing dental health."
-        image={serviceHeroes.whitening.image}
-        imageAlt={serviceHeroes.whitening.alt}
-        imagePosition={serviceHeroes.whitening.position}
-        imageMobile={serviceHeroes.whitening.mobile}
-      >
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a class="action-button primary" href="/contact/"><Icon name="lucide:calendar-days" class="h-4 w-4" />Book a consultation</a>
-          <a class="action-button outline" href="tel:5208816767"><Icon name="lucide:phone" class="h-4 w-4" />Ask a question</a>
-        </div>
-      </PageHero>
-      <section class="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <div class="service-intro-stage">
-          <div>
-            <p class="eyebrow">Part of your cosmetic options</p>
-            <h2 class="display-face mt-4 max-w-2xl text-4xl leading-[.98] tracking-[-.025em] text-[#283e3c] sm:text-5xl">A plan built around your smile, not a standard tray.</h2>
-            <p class="mt-6 max-w-2xl text-base leading-8 text-[#4a5a58]">We're still putting together the full detail page for whitening. In the meantime, know this: any whitening plan we recommend is weighed against your existing dental health first, so it's suited to your teeth specifically, not a one-size treatment. Call or send a message and we'll walk you through your options directly.</p>
-          </div>
-          <div class="service-next-step">
-            <p class="eyebrow text-[#d5e4e2]">Your next step</p>
-            <p class="display-face mt-3 text-3xl leading-none text-white">A whitening consultation.</p>
-            <p class="mt-4 text-sm leading-7 text-[#d5e4e2]">We'll look at your smile and talk through what's realistic and safe for your teeth.</p>
-            <a href="/contact/" class="action-button light mt-6 w-full">Request a consultation <Icon name="lucide:arrow-right" class="h-4 w-4" /></a>
-          </div>
-        </div>
-
-        <section class="related-services mt-16">
-          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <p class="eyebrow">Continue your care</p>
-              <h3 class="display-face mt-3 text-3xl leading-none text-[#283e3c] sm:text-4xl">You may also be interested in.</h3>
-            </div>
-            <a href="/services/" class="text-sm font-extrabold uppercase tracking-[.12em] text-[#354a4d] no-underline">View all services <Icon name="lucide:arrow-right" class="ml-1 inline h-4 w-4" /></a>
-          </div>
-          <div class="related-services__grid mt-8">
-            <a href="/service/cosmetic-dentistry/" class="related-service-link">
-              <span class="related-service-link__number">01</span>
-              <span>
-                <span class="display-face block text-2xl leading-none text-[#283e3c]">Cosmetic Dentistry</span>
-                <span class="mt-2 block text-sm leading-6 text-[#4a5a58]">A personalized approach to a smile that feels like you.</span>
-              </span>
-              <Icon name="lucide:arrow-right" class="related-service-link__arrow h-5 w-5" />
-            </a>
-            <a href="/service/professional-teeth-cleaning/" class="related-service-link">
-              <span class="related-service-link__number">02</span>
-              <span>
-                <span class="display-face block text-2xl leading-none text-[#283e3c]">Professional Teeth Cleaning</span>
-                <span class="mt-2 block text-sm leading-6 text-[#4a5a58]">A fresh, healthy foundation for your ongoing care.</span>
-              </span>
-              <Icon name="lucide:arrow-right" class="related-service-link__arrow h-5 w-5" />
-            </a>
-            <a href="/service/bioclear/" class="related-service-link">
-              <span class="related-service-link__number">03</span>
-              <span>
-                <span class="display-face block text-2xl leading-none text-[#283e3c]">Bioclear</span>
-                <span class="mt-2 block text-sm leading-6 text-[#4a5a58]">Conservative, aesthetic solutions for natural teeth.</span>
-              </span>
-              <Icon name="lucide:arrow-right" class="related-service-link__arrow h-5 w-5" />
-            </a>
-          </div>
-        </section>
-      </section>
-      <ContactBand title="A more confident smile starts with a conversation." />
-    </main>
-    <PracticeFooter />
-  </div>
-</Layout>
+<ServicePage
+  page={page}
+  path="/service/whitening/"
+  eyebrow="Teeth Whitening"
+  serviceName="Teeth Whitening"
+  hero={serviceHeroes.whitening}
+  nextStep={{ title: "A whitening consultation.", text: "We'll look at your smile and talk through what's realistic and safe for your teeth." }}
+  related={[
+    { href: "/service/cosmetic-dentistry/", title: "Cosmetic Dentistry", text: "A personalized approach to a smile that feels like you." },
+    { href: "/service/professional-teeth-cleaning/", title: "Professional Teeth Cleaning", text: "A fresh, healthy foundation for your ongoing care." },
+    { href: "/service/bioclear/", title: "Bioclear", text: "Conservative, aesthetic solutions for natural teeth." },
+  ]}
+  updated="2026-12-10"
+  extraSchema={[{ "@context": "https://schema.org", "@type": "OfferCatalog", name: "Teeth whitening in Tucson", itemListElement: offers }]}
+/>

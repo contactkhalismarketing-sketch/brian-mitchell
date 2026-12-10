@@ -6,6 +6,7 @@ import planningImplantXrayRoom from "../assets/blog/planning-implant-xray-room.j
 import bioclearTechnique from "../assets/blog/bioclear-technique.jpg";
 import bioclearTile from "../assets/blog/bioclear-tile.png";
 import { liveAssets } from "./data";
+import { decemberPosts } from "./posts-2026-12";
 
 export type PostBlock =
   | { type: "p"; text: string }
@@ -346,6 +347,7 @@ export const posts: Post[] = [
       { label: "American Association of Orthodontists: Orthodontic treatment with clear aligners", url: "https://aaoinfo.org/whats-trending/orthodontic-treatment-with-clear-aligners/" },
     ],
   },
+  ...decemberPosts,
 ];
 
 export const formatPostDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" });

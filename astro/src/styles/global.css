@@ -473,3 +473,22 @@ textarea.form-field { min-height: 10.5rem; padding-top: .95rem; }
 .toc--mobile[open] .toc__chevron { transform: rotate(180deg); }
 .toc--mobile[open] .toc__list { margin-top: .9rem; }
 .toc--mobile .toc__list a { font-size: .875rem; padding: .7rem .6rem; }
+
+/* Long-form service pages (Dec 2026 content upload) */
+.service-blocks > * + * { margin-top: 1.75rem; }
+.content-section > .content-head + .service-blocks { margin-top: 2rem; }
+.content-bullets { color: #4a5a58; display: grid; font-size: 1rem; gap: .6rem; line-height: 1.8; max-width: 48rem; padding-left: 1.25rem; }
+.content-bullets li { list-style: disc; padding-left: .2rem; }
+.content-bullets li::marker { color: #729f9a; }
+.content-bullets--ordered li { list-style: decimal; }
+.content-bullets strong { color: #283e3c; }
+.content-bullets a, .content-more a { color: #283e3c; font-weight: 700; text-decoration: underline; text-decoration-color: #729f9a; text-underline-offset: 3px; }
+.content-more { align-items: center; color: #354a4d; display: flex; font-size: .95rem; gap: .6rem; line-height: 1.6; }
+.content-more svg { color: #3f6e69; }
+.content-more strong { color: #283e3c; }
+.service-reviewed { align-items: center; border-top: 1px solid rgba(53,74,77,.18); display: flex; gap: 1rem; margin-top: 4rem; padding-top: 1.75rem; }
+.service-reviewed__photo { border-radius: 9999px; flex: none; height: 56px; object-fit: cover; width: 56px; }
+.service-reviewed p { color: #283e3c; font-size: .9rem; font-weight: 700; line-height: 1.5; }
+.service-reviewed a { color: #283e3c; text-decoration: underline; text-decoration-color: #729f9a; text-underline-offset: 3px; }
+.service-reviewed span { color: #566663; font-size: .8rem; font-weight: 600; }
+.contact-band__text a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(213,228,226,.7); text-underline-offset: 3px; }
