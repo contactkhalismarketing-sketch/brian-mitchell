@@ -13,6 +13,7 @@ const bridgeSteps = [
   ["Temporary bridge", "You wear a temporary bridge while your permanent one is custom made."],
   ["Permanent placement", "Your finished bridge is fitted and permanently affixed with dental adhesive."],
 ] as const;
+import ReviewedBy from "../../components/ReviewedBy.astro";
 ---
 
 <Layout title="Dental Bridges | Dr. Brian Mitchell & Associates">
@@ -33,7 +34,7 @@ const bridgeSteps = [
           <a class="action-button outline" href="tel:5208816767"><Icon name="lucide:phone" class="h-4 w-4" />Ask a question</a>
         </div>
       </PageHero>
-      <section class="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div class="service-intro-stage">
           <div>
             <p class="eyebrow">Built on the teeth you already have</p>
@@ -69,6 +70,8 @@ const bridgeSteps = [
             ))}
           </div>
         </section>
+
+        <ReviewedBy updated="2026-10-20" />
 
         <section class="related-services mt-16">
           <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">

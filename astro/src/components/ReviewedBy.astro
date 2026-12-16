@@ -1,0 +1,13 @@
+---
+// "Reviewed by Dr. Brian Mitchell" box shown at the foot of every service page, with the date the page copy last changed.
+import { Image } from "astro:assets";
+import authorAvatar from "../assets/practice/brian-author-avatar.jpg";
+import { formatPostDate } from "../lib/posts";
+
+interface Props { updated: string; reviewer?: string }
+const { updated, reviewer = "Dr. Brian Mitchell, DDS" } = Astro.props;
+---
+<div class="service-reviewed">
+  <Image src={authorAvatar} alt="Dr. Brian Mitchell, DDS" width={112} height={112} class="service-reviewed__photo" loading="lazy" />
+  <p>Reviewed by <a href="/about/">{reviewer}</a><br /><span>Last updated <time datetime={updated}>{formatPostDate(updated)}</time></span></p>
+</div>

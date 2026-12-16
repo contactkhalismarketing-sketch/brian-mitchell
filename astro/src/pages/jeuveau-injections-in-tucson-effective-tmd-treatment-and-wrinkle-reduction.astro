@@ -12,6 +12,7 @@ const jeuveauUses = [
   ["Wrinkle reduction", "Smooths forehead lines, crow's feet, and smile lines for a refreshed, natural look, without a frozen appearance. Results last around 3 to 4 months, so most patients return about three times a year."],
   ["What to expect", "Our hygienist administers precise injections with ultra-fine needles in a 10 to 15 minute visit, with minimal downtime. Results appear within 2 to 3 days, peak at around 30 days, and last 3 to 6 months. Side effects are minimal, occasionally mild bruising or swelling."],
 ] as const;
+import ReviewedBy from "../components/ReviewedBy.astro";
 ---
 
 <Layout title="Jeuveau Injections | Dr. Brian Mitchell & Associates">
@@ -32,7 +33,7 @@ const jeuveauUses = [
           <a class="action-button outline" href="tel:5208816767"><Icon name="lucide:phone" class="h-4 w-4" />Ask a question</a>
         </div>
       </PageHero>
-      <section class="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div class="service-intro-stage">
           <div>
             <p class="eyebrow">Two uses, one treatment</p>
@@ -68,6 +69,8 @@ const jeuveauUses = [
             ))}
           </div>
         </section>
+
+        <ReviewedBy updated="2026-10-20" />
 
         <section class="related-services mt-16">
           <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
