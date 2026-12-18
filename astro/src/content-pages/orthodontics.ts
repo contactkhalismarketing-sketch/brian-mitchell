@@ -90,7 +90,7 @@ export const faqs: [string, string][] = [
   ["Does insurance cover Invisalign?", "Many PPO plans with orthodontic benefits cover Invisalign the same way they cover braces, up to a lifetime maximum. Our insurance team will check your plan."],
   ["Can adults get Invisalign?", "Yes. Invisalign is a popular choice for adults because it is discreet and removable. In fact, the average orthodontic patient at our practice is over 50. There is no upper age limit as long as your teeth and gums are healthy."],
   ["Is Invisalign better than mail-order aligners?", "With Invisalign at our office, a dentist examines your teeth and gums, plans every movement and checks your progress in person. Mail-order aligners skip those steps. Read more in our article on <a href=\"/the-dangers-of-do-it-yourself-mail-order-aligners/\">mail-order aligners vs Invisalign</a>."],
-  ["Do I need a retainer after Invisalign?", "Yes. Teeth naturally try to drift back, so wearing a retainer, usually at night, protects your result."],
+  ["Do I need a retainer after Invisalign?", "Yes. Teeth naturally try to drift back, so Dr. Mitchell recommends wearing retainers 20 to 22 hours a day for the first three months after treatment, then at night only. One set of retainers is included in the cost of orthodontic treatment."],
   ["Can I get Invisalign at a general dentist instead of an orthodontist?", "Yes. Dr. Mitchell is a Gold Tier Invisalign provider and provides comprehensive orthodontic treatment for adults and children. At your free consultation, we will walk you through what your treatment involves."],
 ];
 
