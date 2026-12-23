@@ -70,7 +70,16 @@ const loaderSrc = "https://appcontent.practicenumbers.com/phone_number_replace_7
       if (!isBookLink(a)) return;
       event.preventDefault();
 
-      var fallback = function () { window.location.href = a.href; };
+      // Lead tracking: one event per Book click, saying whether the booking widget opened or the
+      // visitor was sent to the contact page instead.
+      var tracked = false;
+      function trackBooking(route) {
+        if (tracked || typeof window.gtag !== "function") return;
+        tracked = true;
+        window.gtag("event", "booking_open", { booking_route: route, link_text: (a.textContent || "").trim().slice(0, 60), transport_type: "beacon" });
+      }
+
+      var fallback = function () { trackBooking("contact_page"); window.location.href = a.href; };
       var timer = setTimeout(fallback, FALLBACK_AFTER_MS);
       a.classList.add("is-loading-booking");
       a.setAttribute("aria-busy", "true");
@@ -79,7 +88,8 @@ const loaderSrc = "https://appcontent.practicenumbers.com/phone_number_replace_7
         clearTimeout(timer);
         a.classList.remove("is-loading-booking");
         a.removeAttribute("aria-busy");
-        if (!openBooking()) fallback();
+        if (openBooking()) trackBooking("widget");
+        else fallback();
       }).catch(function () {
         clearTimeout(timer);
         fallback();

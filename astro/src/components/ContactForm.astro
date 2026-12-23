@@ -33,6 +33,12 @@ const labelClass = "grid gap-2 text-[.66rem] font-extrabold uppercase tracking-[
 </style>
 
 <script>
+  // GA4 event (gtag is set up in Layout.astro); a no-op if analytics is missing or blocked.
+  const track = (name: string, params: Record<string, string>) => {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") gtag("event", name, { ...params, transport_type: "beacon" });
+  };
+
   document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
     const status = form.querySelector<HTMLElement>(".contact-form__status");
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
@@ -58,8 +64,14 @@ const labelClass = "grid gap-2 text-[.66rem] font-extrabold uppercase tracking-[
         // Formspree refuses in-page submissions while reCAPTCHA is switched on for the form (403).
         // In that case send the form the ordinary way: Formspree shows its captcha, then its own
         // thank-you page. Nothing is lost either way.
-        if (response.status === 403) { HTMLFormElement.prototype.submit.call(form); return; }
+        if (response.status === 403) {
+          track("contact_form_sent", { form_route: "formspree_page" });
+          HTMLFormElement.prototype.submit.call(form);
+          return;
+        }
         if (!response.ok) throw new Error(String(response.status));
+        // Lead tracking: records only that a form was sent, never its contents.
+        track("contact_form_sent", { form_route: "in_page" });
         form.reset();
         // After sending, show only the thank-you message: hide every field, the note and the button.
         Array.from(form.children).forEach((el) => { if (el !== status) (el as HTMLElement).hidden = true; });

@@ -54,6 +54,15 @@ const {
         events.forEach(function (e) { window.addEventListener(e, load, { passive: true }); });
         window.addEventListener("load", function () { setTimeout(load, 5000); }, { once: true });
       })();
+      // Lead tracking: phone and email taps anywhere on the site. Only the action and the page are
+      // sent (GA4 adds the page itself); never anything a visitor types. Form sends are tracked in
+      // ContactForm.astro and booking opens in BookingWidget.astro.
+      document.addEventListener("click", function (event) {
+        var a = event.target && event.target.closest ? event.target.closest("a[href^='tel:'], a[href^='mailto:']") : null;
+        if (!a) return;
+        var isPhone = a.getAttribute("href").indexOf("tel:") === 0;
+        gtag("event", isPhone ? "phone_call_click" : "email_click", { link_text: (a.textContent || "").trim().slice(0, 60) });
+      }, { capture: true });
     </script>
   </head>
   <body>
